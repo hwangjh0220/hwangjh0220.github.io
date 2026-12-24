@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>황정호 | Software Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #64748b;
+      --line: #e4e4e0;
+      --accent: #0f766e;
+      --accent-bg: #e6f4f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.3px;
+    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    /* Intro */
+    .intro {
+      padding: 72px 0 48px;
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .intro h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .intro p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 72px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .box:hover {
+      transform: translateY(-2px);
+      border-color: #c7c7c0;
+    }
+    .box.span-2 { grid-column: span 2; }
+    .box-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .box h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .box p { font-size: 0.92rem; color: var(--muted); }
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .dark-box {
+      background: #18181b;
+      color: #f4f4f5;
+      border-color: #18181b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dark-box .box-label { color: #a1a1aa; }
+    .dark-box p { color: #d4d4d8; }
+    .dark-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      color: #5eead4;
+      font-weight: 500;
+    }
+
+    /* Projects List */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .filters { display: flex; gap: 8px; }
+    .filter-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 72px;
+    }
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+    .proj-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .proj-info h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+    .proj-info p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .proj-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .proj-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .proj-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .bento { grid-template-columns: 1fr; }
+      .box.span-2 { grid-column: span 1; }
+      .project-item { grid-template-columns: 1fr; gap: 12px; }
+      .proj-btn { width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand">hwangjh0220<span>.github.io</span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/hwangjh0220" target="_blank">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <div class="status-dot">KOREATECH · AI Software</div>
+      <h1>문제를 자동화하고,<br />직접 만들어 확인합니다.</h1>
+      <p>
+        안녕하세요, 황정호입니다. 파이썬 기반 자동화 파이프라인과 API 연동,
+        시스템 기초를 공부하며 아이디어를 실제로 동작하는 결과물로 구현합니다.
+      </p>
+    </section>
+
+    <section id="about" class="bento">
+      <div class="box span-2">
+        <div class="box-label">01 / Focus</div>
+        <h3>소프트웨어와 하드웨어를 잇는 개발</h3>
+        <p>
+          단순히 이론을 아는 데서 그치지 않고, 공공데이터·AI API를 묶어 일상의 불편을 줄이는 도구를 만듭니다.
+          안정적인 구조 설계와 예외 처리, 협업 워크플로우(Git/GitHub)를 중요하게 생각합니다.
+        </p>
+        <div class="stack-list">
+          <span class="chip">Python</span>
+          <span class="chip">C</span>
+          <span class="chip">Git &amp; GitHub</span>
+          <span class="chip">REST API</span>
+          <span class="chip">LLM Integration</span>
+        </div>
+      </div>
+
+      <div class="box dark-box">
+        <div>
+          <div class="box-label">02 / GitHub</div>
+          <h3>hwangjh0220</h3>
+          <p>모든 프로젝트 코드와 학습 기록이 공개되어 있습니다.</p>
+        </div>
+        <a href="https://github.com/hwangjh0220" target="_blank" class="dark-link">프로필 바로가기 →</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterItems('all', this)">All</button>
+          <button class="filter-btn" onclick="filterItems('python', this)">Python</button>
+          <button class="filter-btn" onclick="filterItems('c', this)">C</button>
+        </div>
+      </div>
+
+      <div class="project-list">
+        <article class="project-item" data-cat="python">
+          <div class="proj-num">01</div>
+          <div class="proj-info">
+            <h3>WearCast (ClimaFit) - AI 외출 복장 추천 봇</h3>
+            <p>
+              기상청 단기예보·에어코리아 미세먼지 데이터를 수집하고, 사용자 옷장 데이터와 AI를 결합해 매일 아침 텔레그램으로 코디를 자동 발송하는 팀 프로젝트입니다. 팀장으로서 메인 파이프라인, 스케줄러, 로깅 및 재시도 로직을 담당했습니다.
+            </p>
+            <div class="proj-tags">
+              <span class="proj-tag">Python</span>
+              <span class="proj-tag">schedule</span>
+              <span class="proj-tag">OpenAI API</span>
+              <span class="proj-tag">Telegram Bot</span>
+            </div>
+          </div>
+          <a href="https://github.com/hwangjh0220/teamproject." target="_blank" class="proj-btn">GitHub ↗</a>
+        </article>
+
+        <article class="project-item" data-cat="c">
+          <div class="proj-num">02</div>
+          <div class="proj-info">
+            <h3>C 프로그래밍 실습 및 알고리즘</h3>
+            <p>
+              포인터, 구조체, 동적 메모리, 파일 입출력 등 전공 기초를 익히며 구현한 콘솔 프로그램 및 과제 모음입니다.
+            </p>
+            <div class="proj-tags">
+              <span class="proj-tag">C</span>
+              <span class="proj-tag">Data Structure</span>
+              <span class="proj-tag">File I/O</span>
+            </div>
+          </div>
+          <a href="https://github.com/hwangjh0220" target="_blank" class="proj-btn">GitHub ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Jeongho Hwang</span>
+      <span>Built with HTML / CSS · Hosted on GitHub Pages</span>
+    </footer>
+  </div>
+
+  <script>
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'grid' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
