@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>황정호 | Software Engineer Portfolio</title>
+  <title>황정호 | WearCast 프로젝트 포트폴리오</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -49,12 +49,12 @@
       letter-spacing: -0.3px;
     }
     .brand span { color: var(--accent); }
-    nav { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    nav { display: flex; gap: 22px; font-size: 0.9rem; color: var(--muted); }
     nav a:hover { color: var(--text); }
 
     /* Intro */
     .intro {
-      padding: 72px 0 48px;
+      padding: 68px 0 44px;
     }
     .status-dot {
       display: inline-flex;
@@ -77,7 +77,7 @@
       background: var(--accent);
     }
     .intro h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-size: clamp(2rem, 4.5vw, 3rem);
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: -1px;
@@ -85,8 +85,8 @@
     }
     .intro p {
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 600px;
+      font-size: 1.03rem;
+      max-width: 640px;
     }
 
     /* Bento Grid */
@@ -94,7 +94,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 72px;
+      margin-bottom: 68px;
     }
     .box {
       background: var(--surface);
@@ -114,7 +114,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .box h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .box p { font-size: 0.92rem; color: var(--muted); }
@@ -122,11 +122,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .chip {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 5px 11px;
       border-radius: 8px;
       background: var(--bg);
@@ -147,75 +147,96 @@
       display: inline-block;
       margin-top: 18px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #5eead4;
       font-weight: 500;
     }
 
-    /* Projects List */
+    /* Section Title */
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
     .section-head h2 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.5px;
     }
-    .filters { display: flex; gap: 8px; }
-    .filter-btn {
+    .section-head span {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.8rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
       color: var(--muted);
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .filter-btn.active {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
     }
 
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 72px;
-    }
-    .project-item {
+    /* Architecture Flow */
+    .flow-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 26px 28px;
+      padding: 28px;
+      margin-bottom: 68px;
+    }
+    .flow-steps {
       display: grid;
-      grid-template-columns: 56px 1fr auto;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .flow-step {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+    }
+    .flow-step .step-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .flow-step h4 { font-size: 0.96rem; margin-bottom: 6px; }
+    .flow-step p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+    /* Modules List */
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 68px;
+    }
+    .module-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
       gap: 20px;
-      align-items: center;
+      align-items: start;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .project-item:hover {
+    .module-item:hover {
       border-color: var(--accent);
       transform: translateX(4px);
     }
-    .proj-num {
+    .mod-num {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 1.25rem;
       font-weight: 600;
       color: var(--accent);
+      padding-top: 2px;
     }
-    .proj-info h3 {
-      font-size: 1.18rem;
+    .mod-info h3 {
+      font-size: 1.15rem;
       margin-bottom: 6px;
     }
-    .proj-info p {
+    .mod-info p {
       font-size: 0.92rem;
       color: var(--muted);
       margin-bottom: 12px;
@@ -229,20 +250,38 @@
       padding: 3px 9px;
       border-radius: 6px;
     }
-    .proj-btn {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
-      padding: 9px 16px;
-      border-radius: 10px;
+
+    /* Engineering Notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 68px;
+    }
+    .note-card {
+      background: var(--surface);
       border: 1px solid var(--line);
-      white-space: nowrap;
-      transition: 0.15s;
+      border-radius: 18px;
+      padding: 24px;
     }
-    .proj-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+    .note-card .box-label { color: var(--accent); }
+    .note-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .note-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Run Commands */
+    .cmd-box {
+      background: #18181b;
+      color: #e4e4e7;
+      border-radius: 16px;
+      padding: 22px 26px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin-bottom: 68px;
     }
+    .cmd-comment { color: #71717a; }
+    .cmd-accent { color: #5eead4; }
 
     /* Footer */
     footer {
@@ -258,10 +297,9 @@
     }
 
     @media (max-width: 760px) {
-      .bento { grid-template-columns: 1fr; }
+      .bento, .flow-steps, .notes-grid { grid-template-columns: 1fr; }
       .box.span-2 { grid-column: span 1; }
-      .project-item { grid-template-columns: 1fr; gap: 12px; }
-      .proj-btn { width: fit-content; }
+      .module-item { grid-template-columns: 1fr; gap: 8px; }
     }
   </style>
 </head>
@@ -270,108 +308,225 @@
     <header>
       <a href="#" class="brand">hwangjh0220<span>.github.io</span></a>
       <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/hwangjh0220" target="_blank">GitHub ↗</a>
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#modules">Modules</a>
+        <a href="#notes">Engineering</a>
+        <a href="https://github.com/hwangjh0220/teamproject." target="_blank">GitHub ↗</a>
       </nav>
     </header>
 
     <section class="intro">
-      <div class="status-dot">KOREATECH · AI Software</div>
-      <h1>문제를 자동화하고,<br />직접 만들어 확인합니다.</h1>
+      <div class="status-dot">KOREATECH · AI Software · Team Project</div>
+      <h1>날씨와 미세먼지를 읽어,<br />오늘 입을 옷을 추천합니다.</h1>
       <p>
-        안녕하세요, 황정호입니다. 파이썬 기반 자동화 파이프라인과 API 연동,
-        시스템 기초를 공부하며 아이디어를 실제로 동작하는 결과물로 구현합니다.
+        안녕하세요, 황정호입니다. 4인 팀 프로젝트 <strong>WearCast (ClimaFit)</strong>에서 팀장을 맡아
+        전체 파이프라인 통합, 스케줄러, 예외 처리·로깅, GitHub 협업 환경 구축을 담당했습니다.
       </p>
     </section>
 
-    <section id="about" class="bento">
+    <section id="overview" class="bento">
       <div class="box span-2">
-        <div class="box-label">01 / Focus</div>
-        <h3>소프트웨어와 하드웨어를 잇는 개발</h3>
+        <div class="box-label">Project Overview</div>
+        <h3>WearCast (ClimaFit) — AI 외출 복장 자동 추천 서비스</h3>
         <p>
-          단순히 이론을 아는 데서 그치지 않고, 공공데이터·AI API를 묶어 일상의 불편을 줄이는 도구를 만듭니다.
-          안정적인 구조 설계와 예외 처리, 협업 워크플로우(Git/GitHub)를 중요하게 생각합니다.
+          매일 아침 기상청 날씨, 일교차, 미세먼지 수치를 일일이 확인하고 옷을 고르는 번거로움을 줄이기 위해 만든
+          파이썬 기반 자동화 서비스입니다. 단순 기온별 표가 아니라 사용자가 보유한 실제 옷장 데이터와
+          실시간 기상·대기질 정보를 AI(LLM)에 함께 전달해 매일 아침 텔레그램으로 맞춤형 코디를 브리핑합니다.
         </p>
         <div class="stack-list">
           <span class="chip">Python</span>
-          <span class="chip">C</span>
-          <span class="chip">Git &amp; GitHub</span>
-          <span class="chip">REST API</span>
-          <span class="chip">LLM Integration</span>
+          <span class="chip">기상청 단기예보 API</span>
+          <span class="chip">에어코리아 API</span>
+          <span class="chip">OpenAI API</span>
+          <span class="chip">Telegram Bot API</span>
+          <span class="chip">schedule</span>
+          <span class="chip">python-dotenv</span>
+          <span class="chip">logging</span>
         </div>
       </div>
 
       <div class="box dark-box">
         <div>
-          <div class="box-label">02 / GitHub</div>
-          <h3>hwangjh0220</h3>
-          <p>모든 프로젝트 코드와 학습 기록이 공개되어 있습니다.</p>
+          <div class="box-label">Repository</div>
+          <h3>teamproject.</h3>
+          <p>전체 코드와 기말 제출용 README.md가 공개되어 있습니다.</p>
         </div>
-        <a href="https://github.com/hwangjh0220" target="_blank" class="dark-link">프로필 바로가기 →</a>
+        <a href="https://github.com/hwangjh0220/teamproject." target="_blank" class="dark-link">저장소 바로가기 →</a>
       </div>
     </section>
 
-    <section id="projects">
+    <section id="architecture">
       <div class="section-head">
-        <h2>Selected Projects</h2>
-        <div class="filters">
-          <button class="filter-btn active" onclick="filterItems('all', this)">All</button>
-          <button class="filter-btn" onclick="filterItems('python', this)">Python</button>
-          <button class="filter-btn" onclick="filterItems('c', this)">C</button>
+        <h2>Pipeline Architecture</h2>
+        <span>4-Step Automated Workflow</span>
+      </div>
+      <div class="flow-card">
+        <div class="box-label">Data Flow</div>
+        <p style="font-size: 0.92rem; color: var(--muted);">
+          모든 모듈은 사전에 약속된 Python 딕셔너리(Dictionary) 규격으로 데이터를 주고받으며, <code>main.py</code> 스케줄러가 전체 흐름을 제어합니다.
+        </p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">STEP 01</div>
+            <h4>공공데이터 수집</h4>
+            <p>기상청 단기예보와 에어코리아 미세먼지(PM10, PM2.5) 수치를 실시간 조회·가공합니다.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">STEP 02</div>
+            <h4>AI 코디 생성</h4>
+            <p>수집된 기상 데이터와 사용자 옷장(<code>closet.json</code>)을 조합해 AI로 최적의 코디를 생성합니다.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">STEP 03</div>
+            <h4>텔레그램 발송</h4>
+            <p>추천 상·하의·아우터, 추천 사유, 마스크 착용 여부를 가독성 있게 정리해 전송합니다.</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">STEP 04</div>
+            <h4>스케줄링 &amp; 로깅</h4>
+            <p>지정 시각 자동 실행, 실패 시 최대 3회 재시도, 실행 로그 파일 기록을 수행합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="section-head">
+        <h2>Project Modules</h2>
+        <span>4 Core Parts</span>
+      </div>
+
+      <div class="module-list">
+        <article class="module-item">
+          <div class="mod-num">01</div>
+          <div class="mod-info">
+            <h3>기상청 · 에어코리아 API 데이터 수집 모듈</h3>
+            <p>
+              위·경도 좌표를 기상청 격자(<code>nx</code>, <code>ny</code>)로 변환해 기온, 강수 형태, 하늘 상태를 조회하고,
+              에어코리아 API로 미세먼지(<code>PM10</code>, <code>PM2.5</code>) 등급을 받아 표준 딕셔너리 형태로 반환합니다.
+            </p>
+            <div class="proj-tags">
+              <span class="proj-tag">requests</span>
+              <span class="proj-tag">기상청 단기예보 API</span>
+              <span class="proj-tag">에어코리아 API</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="module-item">
+          <div class="mod-num">02</div>
+          <div class="mod-info">
+            <h3>옷장 인벤토리 기반 AI(LLM) 추천 엔진</h3>
+            <p>
+              사용자가 실제로 보유한 의류 목록(<code>closet.json</code>)과 당일 기온·강수·미세먼지 데이터를 프롬프트로 결합해
+              OpenAI API에 전달합니다. 현실적으로 입을 수 있는 상·하의·아우터 조합과 이유를 생성합니다.
+            </p>
+            <div class="proj-tags">
+              <span class="proj-tag">OpenAI API</span>
+              <span class="proj-tag">Prompt Engineering</span>
+              <span class="proj-tag">JSON</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="module-item">
+          <div class="mod-num">03</div>
+          <div class="mod-info">
+            <h3>텔레그램 봇 자동 알림 발송 모듈</h3>
+            <p>
+              생성된 코디 추천 텍스트를 지정된 텔레그램 채팅방(<code>TELEGRAM_CHAT_ID</code>)으로 자동 전송합니다.
+              별도 앱 설치나 복잡한 카카오톡 비즈 앱 승인 절차 없이 안정적으로 브리핑을 받아볼 수 있습니다.
+            </p>
+            <div class="proj-tags">
+              <span class="proj-tag">Telegram Bot API</span>
+              <span class="proj-tag">Automated Briefing</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="module-item">
+          <div class="mod-num">04</div>
+          <div class="mod-info">
+            <h3>메인 파이프라인 통합 &amp; 스케줄러 (<code>main.py</code> · 팀장 담당)</h3>
+            <p>
+              팀원들이 각자 개발한 모듈을 하나로 통합하고, <code>schedule</code> 기반 매일 아침 자동 실행과
+              즉시 테스트용 CLI 옵션(<code>--now</code>)을 구현했습니다. 외부 API 지연에 대비한 재시도 로직(<code>max_retries=3</code>)과
+              <code>logging</code> 모듈을 통한 로그 기록(<code>wearcast.log</code>)을 적용했습니다.
+            </p>
+            <div class="proj-tags">
+              <span class="proj-tag">schedule</span>
+              <span class="proj-tag">logging</span>
+              <span class="proj-tag">max_retries</span>
+              <span class="proj-tag">sys.argv (--now)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="section-head">
+        <h2>Key Engineering &amp; Retrospective</h2>
+        <span>What I Focused On</span>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <div class="box-label">Interface Design</div>
+          <h3>모듈 간 데이터 규격 사전 정의</h3>
+          <p>
+            4명이 병렬로 개발할 때 병합 충돌과 변수명 불일치를 막기 위해 모듈 간 반환값을
+            Python 딕셔너리 규격으로 먼저 합의했습니다. 덕분에 내부 구현이 바뀌어도
+            <code>main.py</code> 파이프라인은 안정적으로 유지되었습니다.
+          </p>
+        </div>
+
+        <div class="note-card">
+          <div class="box-label">Reliability</div>
+          <h3>재시도(Retry) &amp; 로깅(Logging)</h3>
+          <p>
+            외부 공공데이터 API나 AI API의 일시적인 네트워크 지연으로 프로그램이 중단되지 않도록
+            최대 3회 자동 재시도 로직을 넣고, 실행·오류 이력을 콘솔과 파일에 동시에 남겨
+            디버깅이 가능하도록 설계했습니다.
+          </p>
+        </div>
+
+        <div class="note-card">
+          <div class="box-label">Security</div>
+          <h3>환경변수(.env) 기반 API 키 보호</h3>
+          <p>
+            기상청·OpenAI·텔레그램 토큰이 코드에 하드코딩되어 GitHub에 유출되는 것을 막기 위해
+            <code>python-dotenv</code>로 키를 분리하고 <code>.gitignore</code>에 <code>.env</code>를 등록했습니다.
+          </p>
+        </div>
+
+        <div class="note-card">
+          <div class="box-label">Next Step</div>
+          <h3>향후 개선 계획</h3>
+          <p>
+            현재 로컬 PC에서 구동되는 스케줄러를 GitHub Actions나 Ubuntu 서버로 이관해 24시간 무중단으로
+            동작하게 만들고, 텔레그램 인라인 버튼으로 체감 온도 피드백을 받아 추천에 반영할 계획입니다.
+          </p>
         </div>
       </div>
 
-      <div class="project-list">
-        <article class="project-item" data-cat="python">
-          <div class="proj-num">01</div>
-          <div class="proj-info">
-            <h3>WearCast (ClimaFit) - AI 외출 복장 추천 봇</h3>
-            <p>
-              기상청 단기예보·에어코리아 미세먼지 데이터를 수집하고, 사용자 옷장 데이터와 AI를 결합해 매일 아침 텔레그램으로 코디를 자동 발송하는 팀 프로젝트입니다. 팀장으로서 메인 파이프라인, 스케줄러, 로깅 및 재시도 로직을 담당했습니다.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">Python</span>
-              <span class="proj-tag">schedule</span>
-              <span class="proj-tag">OpenAI API</span>
-              <span class="proj-tag">Telegram Bot</span>
-            </div>
-          </div>
-          <a href="https://github.com/hwangjh0220/teamproject." target="_blank" class="proj-btn">GitHub ↗</a>
-        </article>
-
-        <article class="project-item" data-cat="c">
-          <div class="proj-num">02</div>
-          <div class="proj-info">
-            <h3>C 프로그래밍 실습 및 알고리즘</h3>
-            <p>
-              포인터, 구조체, 동적 메모리, 파일 입출력 등 전공 기초를 익히며 구현한 콘솔 프로그램 및 과제 모음입니다.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">C</span>
-              <span class="proj-tag">Data Structure</span>
-              <span class="proj-tag">File I/O</span>
-            </div>
-          </div>
-          <a href="https://github.com/hwangjh0220" target="_blank" class="proj-btn">GitHub ↗</a>
-        </article>
+      <div class="cmd-box">
+        <div class="cmd-comment"># 필수 패키지 설치</div>
+        <div>pip install requests python-dotenv schedule openai</div>
+        <br />
+        <div class="cmd-comment"># 기본 스케줄러 모드 (매일 아침 지정 시각 자동 실행)</div>
+        <div><span class="cmd-accent">python main.py</span></div>
+        <br />
+        <div class="cmd-comment"># 즉시 테스트 모드 (대기 없이 1회 즉시 실행)</div>
+        <div><span class="cmd-accent">python main.py --now</span></div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 Jeongho Hwang</span>
+      <span>© 2026 Jeongho Hwang · WearCast (ClimaFit)</span>
       <span>Built with HTML / CSS · Hosted on GitHub Pages</span>
     </footer>
   </div>
-
-  <script>
-    function filterItems(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.project-item').forEach(item => {
-        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'grid' : 'none';
-      });
-    }
-  </script>
 </body>
 </html>
